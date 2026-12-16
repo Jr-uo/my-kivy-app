@@ -29,11 +29,7 @@ jobs:
           pip install buildozer cython==0.29.36 virtualenv setuptools
 
       - name: Build debug APK
+        env:
+          JAVA_HOME: /usr/lib/jvm/temurin-17-jdk-amd64
         run: |
-          buildozer android debug
-
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: kivy-debug-apk
-          path: bin/*.apk
+          yes | buildozer android debug
